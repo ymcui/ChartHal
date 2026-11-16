@@ -168,6 +168,9 @@
       display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius: 999px; border:1px solid var(--border); background: var(--panel); box-shadow: var(--shadow);
     }
     .badge .icon { width:18px; height:18px; opacity:.9; }
+    button.badge { font: inherit; color: var(--brand); cursor: pointer; }
+    button.badge:hover { text-decoration: underline; }
+    button.badge:focus-visible { outline: none; box-shadow: var(--ring); }
 
     .teaser { margin-top: 28px; border:1px solid var(--border); border-radius: 18px; overflow:hidden; background: var(--card); box-shadow: var(--shadow); }
     .teaser img { width:100%; aspect-ratio: 16 / 9; object-fit: cover; display:block; }
@@ -259,6 +262,31 @@
     [data-theme="light"] .copy-btn:hover { background: rgba(3,105,161,0.18); border-color: rgba(3,105,161,0.35); }
     [data-theme="dark"]  .copy-btn { background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.35); }
     [data-theme="dark"]  .copy-btn:hover { background: rgba(14,165,233,0.22); border-color: rgba(14,165,233,0.45); }
+
+    /* BibTeX modal */
+    .bibtex-dialog {
+      width: min(860px, calc(100vw - 32px));
+      max-width: none;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .bibtex-dialog[open] { display: flex; flex-direction: column; gap: 16px; }
+    .bibtex-dialog::backdrop { background: rgba(2,6,23,.6); backdrop-filter: blur(4px); }
+    .bibtex-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .bibtex-dialog-header h2 { margin: 0; font-size: 24px; }
+    .bibtex-dialog-header, .bibtex-dialog-actions { flex-shrink: 0; }
+    .bibtex-dialog pre { margin: 0; min-height: 0; text-align: left; }
+    #bibtexBlock, .bibtex-dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bibtex-dialog-actions { display: flex; justify-content: flex-end; }
+    .bibtex-dialog .copy-btn { margin-top: 0; }
+    html:has(.bibtex-dialog[open]), body:has(.bibtex-dialog[open]) { overflow: hidden; }
 
     /* Footer */
     footer { padding: 40px 0 60px; color: var(--muted); border-top: 1px solid var(--border); }
@@ -480,7 +508,7 @@
         </div>
 
         <div class="badge-row">
-          <a class="badge" href="https://arxiv.org/abs/2509.17481">
+          <a class="badge" href="https://aclanthology.org/2026.findings-aacl.88/">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4a2 2 0 0 1 2-2h8.5L20 6.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14.5 2V6.5H19"/></svg>
             <span><strong>Paper</strong></span>
           </a>
@@ -492,6 +520,10 @@
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.418 0-8 1.79-8 4v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7c0-2.21-3.582-4-8-4Z"/><path d="M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4"/></svg>
             <span><strong>Data</strong></span>
           </a>
+          <button class="badge" id="openBibtex" type="button" aria-haspopup="dialog" aria-controls="bibtexDialog">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h3M16 4h3a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-3"/></svg>
+            <span><strong>BibTeX</strong></span>
+          </button>
         </div>
 
         <div class="teaser">
@@ -855,15 +887,30 @@
         <div class="card">
           <h2 class="section-title">BibTeX</h2>
           <p class="section-muted">Please cite our work if you find it helpful.</p>
-          <pre id="bibtexBlock"><code>@article{charthal,
-      title={{ChartHal}: A Fine-grained Framework Evaluating Hallucination of Large Vision Language Models in Chart Understanding}, 
-      author={Wang, Xingqi and Cui, Yiming and Yao, Xin and Wang, Shijin and Hu, Guoping and Qin, Xiaoyu},
-      year={2025},
-      eprint={2509.17481},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL}
+          <pre id="bibtexBlock"><code>@inproceedings{wang-etal-2026-charthal,
+    title = "{C}hart{H}al: A Fine-grained Framework Evaluating Hallucination of Large Vision Language Models in Chart Understanding",
+    author = "Wang, Xingqi  and
+      Cui, Yiming  and
+      Yao, Xin  and
+      Wang, Shijin  and
+      Hu, Guoping  and
+      Qin, Xiaoyu",
+    editor = "Zhang, Yue  and
+      Xu, Ruifeng  and
+      Purwarianti, Ayu  and
+      Rong, Tong  and
+      Suzuki, Jun",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {IJCNLP}-{AACL} 2026",
+    month = nov,
+    year = "2026",
+    address = "Hengqin, China",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-aacl.88/",
+    doi = "10.18653/2026.findings-aacl.88",
+    pages = "1779--1796",
+    ISBN = "979-8-89176-444-6"
 }</code></pre>
-          <button class="copy-btn" id="copyBib">Copy BibTeX</button>
+          <button class="copy-btn" id="copyBib" type="button" data-copy-bibtex aria-live="polite">Copy BibTeX</button>
         </div>
 
         <!-- News / Timeline -->
@@ -968,6 +1015,17 @@
 
   </main>
 
+  <dialog class="bibtex-dialog" id="bibtexDialog" aria-labelledby="bibtexDialogTitle">
+    <div class="bibtex-dialog-header">
+      <h2 id="bibtexDialogTitle">BibTeX</h2>
+      <button class="theme-toggle" id="closeBibtex" type="button" aria-label="Close BibTeX" autofocus>Close</button>
+    </div>
+    <pre tabindex="0" aria-label="BibTeX citation"><code id="modalBibtexBlock"></code></pre>
+    <div class="bibtex-dialog-actions">
+      <button class="copy-btn" type="button" data-copy-bibtex aria-live="polite">Copy BibTeX</button>
+    </div>
+  </dialog>
+
   <footer>
     <div class="container footer-row">
       <div>
@@ -1048,12 +1106,32 @@
     // Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Copy BibTeX
-    const copyBtn = document.getElementById('copyBib');
-    copyBtn?.addEventListener('click', async () => {
-      const text = document.getElementById('bibtexBlock').innerText;
-      try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied!'; setTimeout(()=>copyBtn.textContent='Copy BibTeX', 1200); }
-      catch(e){ alert('Copy failed.'); }
+    // Show the same citation in the page and the modal.
+    const bibtexBlock = document.getElementById('bibtexBlock');
+    const bibtexDialog = document.getElementById('bibtexDialog');
+    document.getElementById('modalBibtexBlock').textContent = bibtexBlock.textContent;
+    document.getElementById('openBibtex').addEventListener('click', () => bibtexDialog.showModal());
+    document.getElementById('closeBibtex').addEventListener('click', () => bibtexDialog.close());
+    bibtexDialog.addEventListener('click', (event) => {
+      if (event.target !== bibtexDialog) return;
+      const bounds = bibtexDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        bibtexDialog.close();
+      }
+    });
+
+    // Copy the original text, preserving BibTeX formatting.
+    document.querySelectorAll('[data-copy-bibtex]').forEach(copyBtn => {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(bibtexBlock.textContent);
+          copyBtn.textContent = 'Copied!';
+        } catch (_) {
+          copyBtn.textContent = 'Copy failed. Please copy the text manually.';
+        }
+        setTimeout(() => { copyBtn.textContent = 'Copy BibTeX'; }, 1600);
+      });
     });
 
     // Simple image lightbox
